@@ -1,0 +1,27 @@
+mode: OFFLINE fake model | budget=6 | max_repeats=2
+
+
+=== Câu hỏi 1: Đơn hàng TG1024 của mình giao tới đâu rồi shop? SĐT 0901 234 567. ===
+  intent: {'intent': 'check_order', 'order_id': 'TG1024', 'phone': '0901234567'}
+  step 1: lookup_order({'order_id': 'TG1024', 'phone': '0901234567'}) -> {'found': True, 'orders': [{'order_id': 'TG1024', 'customer_name': 'Nguyễn Minh Anh', 'phone': '0901234567', 'items': ['Bàn phím cơ Keychron K2 (Brown Switch)'], 'total_vnd': 2190000, 'status': 'Đang giao hàng', 'carrier': 'Giao Hàng Nhanh', 'eta': '2026-12-15'}]}
+  [DONE sau 2 bước] Trả lời: Đơn hàng TG1024 (Bàn phím cơ Keychron K2 (Brown Switch)) hiện đang ở trạng thái 'Đang giao hàng' qua Giao Hàng Nhanh, dự kiến giao ngày 2026-12-15.
+
+=== Câu hỏi 2: Bàn phím cơ Keychron K2 bản switch Brown còn hàng không ạ? ===
+  intent: {'intent': 'check_inventory', 'order_id': None, 'phone': None}
+  step 1: lookup_inventory({'query': 'keychron k2'}) -> {'found': True, 'items': [{'sku': 'KB-K2-BRN', 'name': 'Bàn phím cơ Keychron K2 (Brown Switch)', 'category': 'keyboard', 'price_vnd': 2190000, 'stock': 12}]}
+  [DONE sau 2 bước] Trả lời: Sản phẩm Bàn phím cơ Keychron K2 (Brown Switch) (SKU: KB-K2-BRN) hiện còn 12 chiếc, giá bán 2,190,000đ.
+
+=== Câu hỏi 3: Cho mình kiểm tra đơn theo số 0912345678, mình muốn đổi địa chỉ giao hàng. ===
+  intent: {'intent': 'modify_cancel_order', 'order_id': None, 'phone': '0912345678'}
+  step 1: lookup_order({'phone': '0912345678'}) -> {'found': True, 'orders': [{'order_id': 'TG1028', 'customer_name': 'Trần Quốc Bảo', 'phone': '0912345678', 'items': ['Chuột không dây Logitech MX Master 3S (Đen)'], 'total_vnd': 2490000, 'status': 'Chờ đóng gói', 'carrier': 'Viettel Post', 'eta': '2026-12-17'}]}
+  [DONE sau 2 bước] Trả lời: Đơn TG1028 hiện ở trạng thái 'Chờ đóng gói'. Mình đã chuyển yêu cầu thay đổi/hủy đơn sang nhân viên xử lý ngay cho bạn.
+
+
+--- Kiểm thử bộ phát hiện lặp (Loop Detector) ---
+
+=== Câu hỏi 4: Kiểm tra giúp mình đơn TG9999 (giả lập lỗi lặp) ===
+  intent: {'intent': 'check_order', 'order_id': 'TG9999', 'phone': None}
+  step 1: lookup_order({'order_id': 'TG9999'}) -> {'found': False, 'order_id': 'TG9999', 'phone': None, 'message': 'Không tìm thấy đơn hàng phù hợp.'}
+  step 2: lookup_order({'order_id': 'TG9999'}) -> {'found': False, 'order_id': 'TG9999', 'phone': None, 'message': 'Không tìm thấy đơn hàng phù hợp.'}
+  step 3: LOOP DETECTED (lookup_order x3)
+  [LOOP_DETECTED sau 3 bước] Trả lời: Phát hiện vòng lặp gọi tool, dừng sớm và chuyển cho nhân viên CSKH xử lý.
