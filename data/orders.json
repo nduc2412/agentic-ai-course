@@ -1,0 +1,32 @@
+[
+  {
+    "order_id": "TG1024",
+    "customer_name": "Nguyễn Minh Anh",
+    "phone": "0901234567",
+    "items": ["Bàn phím cơ Keychron K2 (Brown Switch)"],
+    "total_vnd": 2190000,
+    "status": "Đang giao hàng",
+    "carrier": "Giao Hàng Nhanh",
+    "eta": "2026-12-15"
+  },
+  {
+    "order_id": "TG1028",
+    "customer_name": "Trần Quốc Bảo",
+    "phone": "0912345678",
+    "items": ["Chuột không dây Logitech MX Master 3S (Đen)"],
+    "total_vnd": 2490000,
+    "status": "Chờ đóng gói",
+    "carrier": "Viettel Post",
+    "eta": "2026-12-17"
+  },
+  {
+    "order_id": "TG1019",
+    "customer_name": "Lê Thu Hà",
+    "phone": "0987654321",
+    "items": ["Tai nghe Sony WH-1000XM5", "Sạc nhanh Anker 65W GaN"],
+    "total_vnd": 8980000,
+    "status": "Đã giao thành công",
+    "carrier": "Giao Hàng Tiết Kiệm",
+    "eta": "2026-12-12"
+  }
+]

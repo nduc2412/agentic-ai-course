@@ -1,0 +1,30 @@
+[
+  {
+    "sku": "KB-K2-BRN",
+    "name": "Bàn phím cơ Keychron K2 (Brown Switch)",
+    "category": "keyboard",
+    "price_vnd": 2190000,
+    "stock": 12
+  },
+  {
+    "sku": "MS-MX3S-BLK",
+    "name": "Chuột không dây Logitech MX Master 3S (Đen)",
+    "category": "mouse",
+    "price_vnd": 2490000,
+    "stock": 5
+  },
+  {
+    "sku": "HP-XM5-SLV",
+    "name": "Tai nghe Sony WH-1000XM5",
+    "category": "headphone",
+    "price_vnd": 7990000,
+    "stock": 0
+  },
+  {
+    "sku": "CG-ANK65W",
+    "name": "Sạc nhanh Anker 65W GaN",
+    "category": "charger",
+    "price_vnd": 990000,
+    "stock": 28
+  }
+]
